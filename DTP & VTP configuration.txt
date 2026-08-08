@@ -1,0 +1,334 @@
+SWITCH 1:
+
+Switch > en
+Switch #conf t
+Switch(config)#enable secret cisco
+               vlan 250
+               name Hr
+               vlan 500
+               name It
+               vlan 999
+               name Native
+               exit
+Switch(config)#vtp mode server
+               vtp domain cisco
+               vtp password 12345678
+               vtp version 2
+               exit
+Switch(config)#int range gig 0/1-2
+               switchport mode trunk
+               switchport nonegotiate
+               switchport trunk native vlan 999
+               switchport trunk allowed vlan 250,500,999
+               no shut
+               exit 
+Switch(config)#int fa 0/1
+               switchport mode access
+               switchport nonegotiate
+               switchport access vlan 250
+               no shut
+               spanning-tree portfast
+               spanning-tree bpduguard enable
+               exit
+Switch(config)#int fa 0/2
+               switchport mode access
+               switchport nonegotiate
+               switchport access vlan 500
+               no shut
+               spanning-tree portfast
+               spanning-tree bpduguard enable
+               exit
+Switch(config)#int range fa 0/3-24
+               switchport mode access
+               switchport nonegotiate
+               switchport access vlan 500
+               shutdown
+               do wr
+               exit
+Switch(config)#no cdp run
+
+
+
+
+
+
+
+SWITCH 2:
+
+Switch > en
+Switch #conf t
+Switch(config)#enable secret cisco
+Switch(config)#vtp mode transparant
+               vtp domain cisco
+               vtp password 12345678
+               vtp version 2
+               exit
+Switch(config)#int range gig 0/1-2
+               switchport mode trunk
+               switchport nonegotiate
+               switchport trunk native vlan 999
+               switchport trunk allowed vlan 250,500,999
+               no shut
+               exit 
+Switch(config)#vlan 700
+               name Fin
+               vlan 999
+               name Native
+               exit
+Switch(config)#int fa 0/1
+                switchport mode access
+                switchport nonegotiate
+                switchport access vlan 700
+                no shut
+                exit
+Switch(config)#int range fa 0/2-24
+                switchport mode access
+                switchport nonegotiate
+                switchport access vlan 700
+                shutdown
+                exit
+Switch(config)#no cdp run
+
+
+
+
+SWITCH 3:
+
+Switch > en
+Switch #conf t
+Switch(config)#enable secret cisco
+Switch(config)#vtp version 2
+               vtp mode client
+               vtp domain cisco
+               vtp password 12345678
+               exit
+Switch(config)#int range gig 0/1-2
+               switchport mode trunk
+               switchport nonegotiate
+               switchport trunk native vlan 999
+               switchport trunk allowed vlan 250,500,999
+               no shut
+               exit 
+Switch(config)#int fa 0/1
+               switchport mode access
+               switchport nonegotiate
+               switchport access vlan 250
+               no shut
+               exit
+Switch(config)#int fa 0/2
+               switchport mode access
+               switchport nonegotiate
+               switchport access vlan 500
+               no shut
+               exit
+Switch(config)#int range fa 0/3-24
+               switchport mode access
+               switchport nonegotiate
+               switchport access vlan 500
+               shutdown
+               do wr
+               exit
+Switch(config)#no cdp run
+
+
+
+
+SWITCH 4:
+
+Switch > en
+Switch #conf t
+Switch(config)#enable secret cisco
+Switch(config)#vtp version 2
+               vtp mode client
+               vtp domain cisco
+               vtp password 12345678
+               exit
+Switch(config)#int gig 0/1
+               switchport mode trunk
+               switchport nonegotiate
+               switchport trunk native vlan 999
+               switchport trunk allowed vlan 250,500,999
+               no shut
+               exit 
+Switch(config)#int fa 0/1
+               switchport mode access
+               switchport nonegotiate
+               switchport access vlan 250
+               no shut
+               exit
+Switch(config)#int fa 0/2
+               switchport mode access
+               switchport nonegotiate
+               switchport access vlan 500
+               no shut
+               exit
+Switch(config)#int range fa 0/3-24
+               switchport mode access
+               switchport nonegotiate
+               switchport access vlan 500
+               shutdown
+               do wr
+               exit
+Switch(config)#int gig 0/2
+               switchport mode access
+               switchport nonegotiate
+               switchport trunk native vlan 999
+               switchport trunk allowed vlan 250,500,999
+               no shut
+               exit
+Switch(config)#no cdp run
+
+
+
+
+SWITCH 5:
+
+Switch > en
+Switch #conf t
+Switch(config)#enable secret cisco
+Switch(config)#vtp version 2
+               vtp mode client
+               vtp domain cisco
+               vtp password 12345678
+               exit
+Switch(config)#int range gig 0/1-2
+               switchport mode trunk
+               switchport nonegotiate
+               switchport trunk native vlan 999
+               switchport trunk allowed vlan 250,500,999
+               no shut
+               exit 
+Switch(config)#int fa 0/1
+               switchport mode access
+               switchport nonegotiate
+               switchport access vlan 250
+               no shut
+               exit
+Switch(config)#int fa 0/2
+               switchport mode access
+               switchport nonegotiate
+               switchport access vlan 500
+               no shut
+               exit
+Switch(config)#int range fa 0/3-24
+               switchport mode access
+               switchport nonegotiate
+               switchport access vlan 500
+               shutdown
+               do wr
+               exit
+Switch(config)#no cdp run
+
+
+
+
+
+
+SWITCH 6:
+
+Switch > en
+Switch #conf t
+Switch(config)#enable secret cisco
+Switch(config)#vtp mode transparant
+               vtp domain cisco
+               vtp password 12345678
+               vtp version 2
+               exit
+Switch(config)#int range gig 0/1-2
+               switchport mode trunk
+               switchport nonegotiate
+               switchport trunk native vlan 999
+               switchport trunk allowed vlan 250,500,999
+               no shut
+               exit 
+Switch(config)#vlan 700
+               name Fin
+               vlan 999
+               name Native
+               exit
+Switch(config)#int fa 0/1
+                switchport mode access
+                switchport nonegotiate
+                switchport access vlan 700
+                no shut
+                exit
+Switch(config)#int range fa 0/2-24
+                switchport mode access
+                switchport nonegotiate
+                switchport access vlan 700
+                shutdown
+                exit
+Switch(config)#no cdp run
+
+
+
+SWITCH 7:
+
+Switch > en
+Switch #conf t
+Switch(config)#enable secret cisco
+Switch(config)#vtp version 2
+               vtp mode client
+               vtp domain cisco
+               vtp password 12345678
+               exit
+Switch(config)#int gig 0/1
+               switchport mode trunk
+               switchport nonegotiate
+               switchport trunk native vlan 999
+               switchport trunk allowed vlan 250,500,999
+               no shut
+               exit 
+Switch(config)#int fa 0/1
+               switchport mode access
+               switchport nonegotiate
+               switchport access vlan 250
+               no shut
+               exit
+Switch(config)#int fa 0/2
+               switchport mode access
+               switchport nonegotiate
+               switchport access vlan 500
+               no shut
+               exit
+Switch(config)#int range fa 0/3-24
+               switchport mode access
+               switchport nonegotiate
+               switchport access vlan 500
+               shutdown
+               do wr
+               exit
+Switch(config)#int gig 0/2
+               switchport mode access
+               no shut
+               exit
+Switch(config)#no cdp run
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+               
